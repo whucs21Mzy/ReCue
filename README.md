@@ -37,29 +37,65 @@ Results from the main paper, measured on NVIDIA A40 with BF16, batch size 1, and
 Pooled over MM-Vet, TextVQA, ScienceQA, CharXiv, and MMMU-Pro.
 
 <table>
-  <thead>
-    <tr><th rowspan="2" align="left">Method</th><th colspan="2">Qwen2.5-VL-7B</th><th colspan="2">Qwen3-VL-8B</th><th colspan="2">LLaVA-NeXT Vicuna-7B</th></tr>
-    <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
-  </thead>
-  <tbody>
-    <tr><td colspan="7"><strong>Draft-model baselines</strong></td></tr>
-    <tr><td>EAGLE-2</td><td align="right">3.73</td><td align="right">1.96×</td><td colspan="2" align="center">—</td><td align="right">2.69</td><td align="right">1.59×</td></tr>
-    <tr><td>EAGLE-3</td><td align="right">2.48</td><td align="right">1.72×</td><td align="right"><strong>3.43</strong></td><td align="right">2.35×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>Medusa</td><td align="right">1.89</td><td align="right">1.39×</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>ViSpec</td><td align="right">3.44</td><td align="right">2.04×</td><td colspan="2" align="center">—</td><td align="right">4.08</td><td align="right">2.51×</td></tr>
-    <tr><td>HiViS</td><td align="right"><strong>3.75</strong></td><td align="right">2.28×</td><td colspan="2" align="center">—</td><td align="right"><strong>4.23</strong></td><td align="right">2.65×</td></tr>
-    <tr><td>DREAM</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td><td align="right">2.71</td><td align="right">1.45×</td></tr>
-    <tr><td>DREAM-S</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td><td align="right">2.53</td><td align="right">1.38×</td></tr>
-    <tr><td>DSpark</td><td colspan="2" align="center">—</td><td align="right">3.03</td><td align="right">2.42×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>JetSpec</td><td colspan="2" align="center">—</td><td align="right">2.75</td><td align="right">2.26×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>DFlash</td><td colspan="2" align="center">—</td><td align="right">2.76</td><td align="right">2.29×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>DFlash2</td><td colspan="2" align="center">—</td><td align="right">3.07</td><td align="right">2.34×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td colspan="7"><strong>Prediction-recycling baselines</strong></td></tr>
-    <tr><td>Token Recycling</td><td align="right">2.60</td><td align="right">2.34×</td><td align="right">2.54</td><td align="right">2.13×</td><td align="right">2.61</td><td align="right">2.00×</td></tr>
-    <tr><td>RACER</td><td align="right">2.65</td><td align="right">2.36×</td><td align="right">2.61</td><td align="right">2.17×</td><td align="right">2.77</td><td align="right">2.12×</td></tr>
-    <tr><td>RECAP</td><td align="right">3.16</td><td align="right">2.71×</td><td align="right">3.03</td><td align="right">2.46×</td><td align="right">3.19</td><td align="right">2.39×</td></tr>
-    <tr><td><strong>ReCue</strong></td><td align="right">3.53</td><td align="right"><strong>3.05×</strong></td><td align="right">3.29</td><td align="right"><strong>2.68×</strong></td><td align="right">3.81</td><td align="right"><strong>2.84×</strong></td></tr>
-  </tbody>
+  <tr>
+    <td valign="top" align="center" width="33%">
+      <strong>Qwen2.5-VL-7B</strong>
+      <table>
+        <thead><tr><th align="left">Method</th><th>MAT</th><th>Speedup</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" align="left"><strong>Draft-model baselines</strong></td></tr>
+          <tr><td align="left">EAGLE-2</td><td align="right">3.73</td><td align="right">1.96×</td></tr>
+          <tr><td align="left">Medusa</td><td align="right">1.89</td><td align="right">1.39×</td></tr>
+          <tr><td align="left">ViSpec</td><td align="right">3.44</td><td align="right">2.04×</td></tr>
+          <tr><td align="left">HiViS</td><td align="right"><strong>3.75</strong></td><td align="right">2.28×</td></tr>
+          <tr><td align="left">EAGLE-3</td><td align="right">2.48</td><td align="right">1.72×</td></tr>
+          <tr><td colspan="3" align="left"><strong>Prediction-recycling baselines</strong></td></tr>
+          <tr><td align="left">Token Recycling</td><td align="right">2.60</td><td align="right">2.34×</td></tr>
+          <tr><td align="left">RACER</td><td align="right">2.65</td><td align="right">2.36×</td></tr>
+          <tr><td align="left">RECAP</td><td align="right">3.16</td><td align="right">2.71×</td></tr>
+          <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.53</td><td align="right"><strong>3.05×</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top" align="center" width="33%">
+      <strong>Qwen3-VL-8B</strong>
+      <table>
+        <thead><tr><th align="left">Method</th><th>MAT</th><th>Speedup</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" align="left"><strong>Draft-model baselines</strong></td></tr>
+          <tr><td align="left">DSpark</td><td align="right">3.03</td><td align="right">2.42×</td></tr>
+          <tr><td align="left">JetSpec</td><td align="right">2.75</td><td align="right">2.26×</td></tr>
+          <tr><td align="left">DFlash2</td><td align="right">3.07</td><td align="right">2.34×</td></tr>
+          <tr><td align="left">DFlash</td><td align="right">2.76</td><td align="right">2.29×</td></tr>
+          <tr><td align="left">EAGLE-3</td><td align="right"><strong>3.43</strong></td><td align="right">2.35×</td></tr>
+          <tr><td colspan="3" align="left"><strong>Prediction-recycling baselines</strong></td></tr>
+          <tr><td align="left">Token Recycling</td><td align="right">2.54</td><td align="right">2.13×</td></tr>
+          <tr><td align="left">RACER</td><td align="right">2.61</td><td align="right">2.17×</td></tr>
+          <tr><td align="left">RECAP</td><td align="right">3.03</td><td align="right">2.46×</td></tr>
+          <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.29</td><td align="right"><strong>2.68×</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top" align="center" width="33%">
+      <strong>LLaVA-NeXT Vicuna-7B</strong>
+      <table>
+        <thead><tr><th align="left">Method</th><th>MAT</th><th>Speedup</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" align="left"><strong>Draft-model baselines</strong></td></tr>
+          <tr><td align="left">DREAM-S</td><td align="right">2.53</td><td align="right">1.38×</td></tr>
+          <tr><td align="left">DREAM</td><td align="right">2.71</td><td align="right">1.45×</td></tr>
+          <tr><td align="left">EAGLE-2</td><td align="right">2.69</td><td align="right">1.59×</td></tr>
+          <tr><td align="left">HiViS</td><td align="right"><strong>4.23</strong></td><td align="right">2.65×</td></tr>
+          <tr><td align="left">ViSpec</td><td align="right">4.08</td><td align="right">2.51×</td></tr>
+          <tr><td colspan="3" align="left"><strong>Prediction-recycling baselines</strong></td></tr>
+          <tr><td align="left">Token Recycling</td><td align="right">2.61</td><td align="right">2.00×</td></tr>
+          <tr><td align="left">RACER</td><td align="right">2.77</td><td align="right">2.12×</td></tr>
+          <tr><td align="left">RECAP</td><td align="right">3.19</td><td align="right">2.39×</td></tr>
+          <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.81</td><td align="right"><strong>2.84×</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
 </table>
 
 ### Video decoding
@@ -67,23 +103,40 @@ Pooled over MM-Vet, TextVQA, ScienceQA, CharXiv, and MMMU-Pro.
 Pooled over VideoDetailCaption, MVBench, Video-MME, MLVU, and LongVideoBench.
 
 <table>
-  <thead>
-    <tr><th rowspan="2" align="left">Method</th><th colspan="2">Qwen2.5-VL-7B</th><th colspan="2">Qwen3-VL-8B</th></tr>
-    <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
-  </thead>
-  <tbody>
-    <tr><td colspan="5"><strong>Draft-model baselines</strong></td></tr>
-    <tr><td>SpecVLM</td><td align="right"><strong>4.81</strong></td><td align="right">1.12×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>ViSpec</td><td align="right">2.91</td><td align="right">1.74×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>HiViS</td><td align="right">3.68</td><td align="right">2.22×</td><td colspan="2" align="center">—</td></tr>
-    <tr><td>ParallelVLM</td><td align="right">1.65</td><td align="right">1.26×</td><td align="right">1.99</td><td align="right">1.14×</td></tr>
-    <tr><td>EAGLE-3</td><td colspan="2" align="center">—</td><td align="right"><strong>3.32</strong></td><td align="right">2.40×</td></tr>
-    <tr><td colspan="5"><strong>Prediction-recycling baselines</strong></td></tr>
-    <tr><td>Token Recycling</td><td colspan="2" align="center">—</td><td align="right">2.48</td><td align="right">2.15×</td></tr>
-    <tr><td>RACER</td><td colspan="2" align="center">—</td><td align="right">2.42</td><td align="right">2.09×</td></tr>
-    <tr><td>RECAP</td><td align="right">2.83</td><td align="right">2.18×</td><td align="right">2.89</td><td align="right">2.46×</td></tr>
-    <tr><td><strong>ReCue</strong></td><td align="right">3.05</td><td align="right"><strong>2.37×</strong></td><td align="right">3.02</td><td align="right"><strong>2.57×</strong></td></tr>
-  </tbody>
+  <tr>
+    <td valign="top" align="center" width="50%">
+      <strong>Qwen2.5-VL-7B</strong>
+      <table>
+        <thead><tr><th align="left">Method</th><th>MAT</th><th>Speedup</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" align="left"><strong>Draft-model baselines</strong></td></tr>
+          <tr><td align="left">SpecVLM</td><td align="right"><strong>4.81</strong></td><td align="right">1.12×</td></tr>
+          <tr><td align="left">ViSpec</td><td align="right">2.91</td><td align="right">1.74×</td></tr>
+          <tr><td align="left">HiViS</td><td align="right">3.68</td><td align="right">2.22×</td></tr>
+          <tr><td align="left">ParallelVLM</td><td align="right">1.65</td><td align="right">1.26×</td></tr>
+          <tr><td colspan="3" align="left"><strong>Prediction-recycling baselines</strong></td></tr>
+          <tr><td align="left">RECAP</td><td align="right">2.83</td><td align="right">2.18×</td></tr>
+          <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.05</td><td align="right"><strong>2.37×</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top" align="center" width="50%">
+      <strong>Qwen3-VL-8B</strong>
+      <table>
+        <thead><tr><th align="left">Method</th><th>MAT</th><th>Speedup</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" align="left"><strong>Draft-model baselines</strong></td></tr>
+          <tr><td align="left">ParallelVLM</td><td align="right">1.99</td><td align="right">1.14×</td></tr>
+          <tr><td align="left">EAGLE-3</td><td align="right"><strong>3.32</strong></td><td align="right">2.40×</td></tr>
+          <tr><td colspan="3" align="left"><strong>Prediction-recycling baselines</strong></td></tr>
+          <tr><td align="left">Token Recycling</td><td align="right">2.48</td><td align="right">2.15×</td></tr>
+          <tr><td align="left">RACER</td><td align="right">2.42</td><td align="right">2.09×</td></tr>
+          <tr><td align="left">RECAP</td><td align="right">2.89</td><td align="right">2.46×</td></tr>
+          <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.02</td><td align="right"><strong>2.57×</strong></td></tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
 </table>
 
 ### SGLang decoding
@@ -96,10 +149,10 @@ Single-request results on Qwen3-VL-8B, with speedup measured against AR in the s
     <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
   </thead>
   <tbody>
-    <tr><td>N-gram</td><td align="right">1.91</td><td align="right">1.57×</td><td align="right">2.23</td><td align="right">1.55×</td></tr>
-    <tr><td>RACER</td><td align="right">2.56</td><td align="right">1.93×</td><td align="right">2.65</td><td align="right">1.43×</td></tr>
-    <tr><td>EAGLE-3</td><td align="right"><strong>3.33</strong></td><td align="right">1.98×</td><td align="right"><strong>3.50</strong></td><td align="right">1.81×</td></tr>
-    <tr><td><strong>ReCue</strong></td><td align="right">3.20</td><td align="right"><strong>2.47×</strong></td><td align="right">3.27</td><td align="right"><strong>2.14×</strong></td></tr>
+    <tr><td align="left">N-gram</td><td align="right">1.91</td><td align="right">1.57×</td><td align="right">2.23</td><td align="right">1.55×</td></tr>
+    <tr><td align="left">RACER</td><td align="right">2.56</td><td align="right">1.93×</td><td align="right">2.65</td><td align="right">1.43×</td></tr>
+    <tr><td align="left">EAGLE-3</td><td align="right"><strong>3.33</strong></td><td align="right">1.98×</td><td align="right"><strong>3.50</strong></td><td align="right">1.81×</td></tr>
+    <tr><td align="left"><strong>ReCue</strong></td><td align="right">3.20</td><td align="right"><strong>2.47×</strong></td><td align="right">3.27</td><td align="right"><strong>2.14×</strong></td></tr>
   </tbody>
 </table>
 
