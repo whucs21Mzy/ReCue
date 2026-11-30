@@ -30,6 +30,80 @@ Results from the main paper, measured on NVIDIA A40 with BF16, batch size 1, and
 
 Image results pool MM-Vet, TextVQA, ScienceQA, CharXiv, and MMMU-Pro. Video results pool VideoDetailCaption, MVBench, Video-MME, MLVU, and LongVideoBench.
 
+<details open>
+<summary>Image decoding: full baseline comparisons</summary>
+
+#### Qwen2.5-VL-7B
+
+| Method | MAT | Speedup |
+| --- | ---: | ---: |
+| EAGLE-2 | 3.73 | 1.96× |
+| Medusa | 1.89 | 1.39× |
+| ViSpec | 3.44 | 2.04× |
+| HiViS | **3.75** | 2.28× |
+| EAGLE-3 | 2.48 | 1.72× |
+| Token Recycling | 2.60 | 2.34× |
+| RACER | 2.65 | 2.36× |
+| RECAP | 3.16 | 2.71× |
+| **ReCue** | 3.53 | **3.05×** |
+
+#### Qwen3-VL-8B
+
+| Method | MAT | Speedup |
+| --- | ---: | ---: |
+| DSpark | 3.03 | 2.42× |
+| JetSpec | 2.75 | 2.26× |
+| DFlash2 | 3.07 | 2.34× |
+| DFlash | 2.76 | 2.29× |
+| EAGLE-3 | **3.43** | 2.35× |
+| Token Recycling | 2.54 | 2.13× |
+| RACER | 2.61 | 2.17× |
+| RECAP | 3.03 | 2.46× |
+| **ReCue** | 3.29 | **2.68×** |
+
+#### LLaVA-NeXT Vicuna-7B
+
+| Method | MAT | Speedup |
+| --- | ---: | ---: |
+| DREAM-S | 2.53 | 1.38× |
+| DREAM | 2.71 | 1.45× |
+| EAGLE-2 | 2.69 | 1.59× |
+| HiViS | **4.23** | 2.65× |
+| ViSpec | 4.08 | 2.51× |
+| Token Recycling | 2.61 | 2.00× |
+| RACER | 2.77 | 2.12× |
+| RECAP | 3.19 | 2.39× |
+| **ReCue** | 3.81 | **2.84×** |
+
+</details>
+
+<details>
+<summary>Video decoding: full baseline comparisons</summary>
+
+#### Qwen2.5-VL-7B
+
+| Method | MAT | Speedup |
+| --- | ---: | ---: |
+| SpecVLM | **4.81** | 1.12× |
+| ViSpec | 2.91 | 1.74× |
+| HiViS | 3.68 | 2.22× |
+| ParallelVLM | 1.65 | 1.26× |
+| RECAP | 2.83 | 2.18× |
+| **ReCue** | 3.05 | **2.37×** |
+
+#### Qwen3-VL-8B
+
+| Method | MAT | Speedup |
+| --- | ---: | ---: |
+| ParallelVLM | 1.99 | 1.14× |
+| EAGLE-3 | **3.32** | 2.40× |
+| Token Recycling | 2.48 | 2.15× |
+| RACER | 2.42 | 2.09× |
+| RECAP | 2.89 | 2.46× |
+| **ReCue** | 3.02 | **2.57×** |
+
+</details>
+
 ### SGLang
 
 Single-request results on Qwen3-VL-8B, with speedup measured against AR in the same SGLang backend.
