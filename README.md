@@ -4,13 +4,27 @@
 
 ### Hidden-State Recycling for Vision-Language Speculative Decoding
 
-[Performance](#performance) · [Installation](#installation) · [Models](#models) · [Quickstart](#quickstart) · [SGLang](#sglang) · [Citation](#citation)
+[Method](#method) · [Performance](#performance) · [Installation](#installation) · [Models](#models) · [Quickstart](#quickstart) · [SGLang](#sglang) · [Citation](#citation)
 
 </div>
 
 Official implementation of **ReCue**.
 
+<p align="center">
+  <a href="assets/teaser.pdf"><img src="assets/teaser.png" width="100%" alt="Illustrative video example of ReCue using visually conditioned hidden states to select a cached continuation."></a>
+  <br>
+  <sub>Figure 1. An illustrative example of hidden-state recycling for video-conditioned generation.</sub>
+</p>
+
+## Method
+
 ReCue recycles visually conditioned target states to score cached predictions for speculative decoding. It estimates the state after the sampled root using a lightweight residual predictor or a compatible transition from the request history. The frozen language head reranks successor candidates in this state, and cached predictions and text continuations expand a 64-node draft tree for target verification.
+
+<p align="center">
+  <a href="assets/framework.pdf"><img src="assets/framework.png" width="100%" alt="ReCue framework: visual-conditioned state estimation, frozen language-head reranking, contextual draft-tree expansion, and target verification with cache updates."></a>
+  <br>
+  <sub>Figure 3. The ReCue decoding framework. Click either figure to open the vector PDF.</sub>
+</p>
 
 The release includes the final paper configuration, trained predictors, and prediction banks for three vision-language models, with native inference and SGLang integration.
 
@@ -18,102 +32,76 @@ The release includes the final paper configuration, trained predictors, and pred
 
 Results from the main paper, measured on NVIDIA A40 with BF16, batch size 1, and greedy decoding. Speedup is pooled decode throughput relative to paired autoregressive decoding (AR). MAT is the mean number of accepted tokens per verification round.
 
-### Native inference
+### Image decoding
 
-| Target | Input | Fastest baseline (speedup) | ReCue MAT | ReCue speedup |
-| --- | --- | --- | ---: | ---: |
-| Qwen2.5-VL-7B | Image | RECAP (2.71×) | 3.53 | **3.05×** |
-| Qwen3-VL-8B | Image | RECAP (2.46×) | 3.29 | **2.68×** |
-| LLaVA-NeXT Vicuna-7B | Image | HiViS (2.65×) | 3.81 | **2.84×** |
-| Qwen2.5-VL-7B | Video | HiViS (2.22×) | 3.05 | **2.37×** |
-| Qwen3-VL-8B | Video | RECAP (2.46×) | 3.02 | **2.57×** |
+Pooled over MM-Vet, TextVQA, ScienceQA, CharXiv, and MMMU-Pro.
 
-Image results pool MM-Vet, TextVQA, ScienceQA, CharXiv, and MMMU-Pro. Video results pool VideoDetailCaption, MVBench, Video-MME, MLVU, and LongVideoBench.
+<table>
+  <thead>
+    <tr><th rowspan="2" align="left">Method</th><th colspan="2">Qwen2.5-VL-7B</th><th colspan="2">Qwen3-VL-8B</th><th colspan="2">LLaVA-NeXT Vicuna-7B</th></tr>
+    <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="7"><strong>Draft-model baselines</strong></td></tr>
+    <tr><td>EAGLE-2</td><td align="right">3.73</td><td align="right">1.96×</td><td colspan="2" align="center">—</td><td align="right">2.69</td><td align="right">1.59×</td></tr>
+    <tr><td>EAGLE-3</td><td align="right">2.48</td><td align="right">1.72×</td><td align="right"><strong>3.43</strong></td><td align="right">2.35×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>Medusa</td><td align="right">1.89</td><td align="right">1.39×</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>ViSpec</td><td align="right">3.44</td><td align="right">2.04×</td><td colspan="2" align="center">—</td><td align="right">4.08</td><td align="right">2.51×</td></tr>
+    <tr><td>HiViS</td><td align="right"><strong>3.75</strong></td><td align="right">2.28×</td><td colspan="2" align="center">—</td><td align="right"><strong>4.23</strong></td><td align="right">2.65×</td></tr>
+    <tr><td>DREAM</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td><td align="right">2.71</td><td align="right">1.45×</td></tr>
+    <tr><td>DREAM-S</td><td colspan="2" align="center">—</td><td colspan="2" align="center">—</td><td align="right">2.53</td><td align="right">1.38×</td></tr>
+    <tr><td>DSpark</td><td colspan="2" align="center">—</td><td align="right">3.03</td><td align="right">2.42×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>JetSpec</td><td colspan="2" align="center">—</td><td align="right">2.75</td><td align="right">2.26×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>DFlash</td><td colspan="2" align="center">—</td><td align="right">2.76</td><td align="right">2.29×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>DFlash2</td><td colspan="2" align="center">—</td><td align="right">3.07</td><td align="right">2.34×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td colspan="7"><strong>Prediction-recycling baselines</strong></td></tr>
+    <tr><td>Token Recycling</td><td align="right">2.60</td><td align="right">2.34×</td><td align="right">2.54</td><td align="right">2.13×</td><td align="right">2.61</td><td align="right">2.00×</td></tr>
+    <tr><td>RACER</td><td align="right">2.65</td><td align="right">2.36×</td><td align="right">2.61</td><td align="right">2.17×</td><td align="right">2.77</td><td align="right">2.12×</td></tr>
+    <tr><td>RECAP</td><td align="right">3.16</td><td align="right">2.71×</td><td align="right">3.03</td><td align="right">2.46×</td><td align="right">3.19</td><td align="right">2.39×</td></tr>
+    <tr><td><strong>ReCue</strong></td><td align="right">3.53</td><td align="right"><strong>3.05×</strong></td><td align="right">3.29</td><td align="right"><strong>2.68×</strong></td><td align="right">3.81</td><td align="right"><strong>2.84×</strong></td></tr>
+  </tbody>
+</table>
 
-<details open>
-<summary>Image decoding: full baseline comparisons</summary>
+### Video decoding
 
-#### Qwen2.5-VL-7B
+Pooled over VideoDetailCaption, MVBench, Video-MME, MLVU, and LongVideoBench.
 
-| Method | MAT | Speedup |
-| --- | ---: | ---: |
-| EAGLE-2 | 3.73 | 1.96× |
-| Medusa | 1.89 | 1.39× |
-| ViSpec | 3.44 | 2.04× |
-| HiViS | **3.75** | 2.28× |
-| EAGLE-3 | 2.48 | 1.72× |
-| Token Recycling | 2.60 | 2.34× |
-| RACER | 2.65 | 2.36× |
-| RECAP | 3.16 | 2.71× |
-| **ReCue** | 3.53 | **3.05×** |
+<table>
+  <thead>
+    <tr><th rowspan="2" align="left">Method</th><th colspan="2">Qwen2.5-VL-7B</th><th colspan="2">Qwen3-VL-8B</th></tr>
+    <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="5"><strong>Draft-model baselines</strong></td></tr>
+    <tr><td>SpecVLM</td><td align="right"><strong>4.81</strong></td><td align="right">1.12×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>ViSpec</td><td align="right">2.91</td><td align="right">1.74×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>HiViS</td><td align="right">3.68</td><td align="right">2.22×</td><td colspan="2" align="center">—</td></tr>
+    <tr><td>ParallelVLM</td><td align="right">1.65</td><td align="right">1.26×</td><td align="right">1.99</td><td align="right">1.14×</td></tr>
+    <tr><td>EAGLE-3</td><td colspan="2" align="center">—</td><td align="right"><strong>3.32</strong></td><td align="right">2.40×</td></tr>
+    <tr><td colspan="5"><strong>Prediction-recycling baselines</strong></td></tr>
+    <tr><td>Token Recycling</td><td colspan="2" align="center">—</td><td align="right">2.48</td><td align="right">2.15×</td></tr>
+    <tr><td>RACER</td><td colspan="2" align="center">—</td><td align="right">2.42</td><td align="right">2.09×</td></tr>
+    <tr><td>RECAP</td><td align="right">2.83</td><td align="right">2.18×</td><td align="right">2.89</td><td align="right">2.46×</td></tr>
+    <tr><td><strong>ReCue</strong></td><td align="right">3.05</td><td align="right"><strong>2.37×</strong></td><td align="right">3.02</td><td align="right"><strong>2.57×</strong></td></tr>
+  </tbody>
+</table>
 
-#### Qwen3-VL-8B
-
-| Method | MAT | Speedup |
-| --- | ---: | ---: |
-| DSpark | 3.03 | 2.42× |
-| JetSpec | 2.75 | 2.26× |
-| DFlash2 | 3.07 | 2.34× |
-| DFlash | 2.76 | 2.29× |
-| EAGLE-3 | **3.43** | 2.35× |
-| Token Recycling | 2.54 | 2.13× |
-| RACER | 2.61 | 2.17× |
-| RECAP | 3.03 | 2.46× |
-| **ReCue** | 3.29 | **2.68×** |
-
-#### LLaVA-NeXT Vicuna-7B
-
-| Method | MAT | Speedup |
-| --- | ---: | ---: |
-| DREAM-S | 2.53 | 1.38× |
-| DREAM | 2.71 | 1.45× |
-| EAGLE-2 | 2.69 | 1.59× |
-| HiViS | **4.23** | 2.65× |
-| ViSpec | 4.08 | 2.51× |
-| Token Recycling | 2.61 | 2.00× |
-| RACER | 2.77 | 2.12× |
-| RECAP | 3.19 | 2.39× |
-| **ReCue** | 3.81 | **2.84×** |
-
-</details>
-
-<details>
-<summary>Video decoding: full baseline comparisons</summary>
-
-#### Qwen2.5-VL-7B
-
-| Method | MAT | Speedup |
-| --- | ---: | ---: |
-| SpecVLM | **4.81** | 1.12× |
-| ViSpec | 2.91 | 1.74× |
-| HiViS | 3.68 | 2.22× |
-| ParallelVLM | 1.65 | 1.26× |
-| RECAP | 2.83 | 2.18× |
-| **ReCue** | 3.05 | **2.37×** |
-
-#### Qwen3-VL-8B
-
-| Method | MAT | Speedup |
-| --- | ---: | ---: |
-| ParallelVLM | 1.99 | 1.14× |
-| EAGLE-3 | **3.32** | 2.40× |
-| Token Recycling | 2.48 | 2.15× |
-| RACER | 2.42 | 2.09× |
-| RECAP | 2.89 | 2.46× |
-| **ReCue** | 3.02 | **2.57×** |
-
-</details>
-
-### SGLang
+### SGLang decoding
 
 Single-request results on Qwen3-VL-8B, with speedup measured against AR in the same SGLang backend.
 
-| Method | Image MAT | Image speedup | Video MAT | Video speedup |
-| --- | ---: | ---: | ---: | ---: |
-| N-gram | 1.91 | 1.57× | 2.23 | 1.55× |
-| RACER | 2.56 | 1.93× | 2.65 | 1.43× |
-| EAGLE-3 | **3.33** | 1.98× | **3.50** | 1.81× |
-| **ReCue** | 3.20 | **2.47×** | 3.27 | **2.14×** |
+<table>
+  <thead>
+    <tr><th rowspan="2" align="left">Method</th><th colspan="2">Image</th><th colspan="2">Video</th></tr>
+    <tr><th>MAT</th><th>Speedup</th><th>MAT</th><th>Speedup</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>N-gram</td><td align="right">1.91</td><td align="right">1.57×</td><td align="right">2.23</td><td align="right">1.55×</td></tr>
+    <tr><td>RACER</td><td align="right">2.56</td><td align="right">1.93×</td><td align="right">2.65</td><td align="right">1.43×</td></tr>
+    <tr><td>EAGLE-3</td><td align="right"><strong>3.33</strong></td><td align="right">1.98×</td><td align="right"><strong>3.50</strong></td><td align="right">1.81×</td></tr>
+    <tr><td><strong>ReCue</strong></td><td align="right">3.20</td><td align="right"><strong>2.47×</strong></td><td align="right">3.27</td><td align="right"><strong>2.14×</strong></td></tr>
+  </tbody>
+</table>
 
 ## Installation
 
