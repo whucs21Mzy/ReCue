@@ -1,0 +1,10 @@
+--- a/python/sglang/srt/models/transformers.py
++++ b/python/sglang/srt/models/transformers.py
+@@ -1509,6 +1509,7 @@
+ 
+         if (
+             not forward_batch.forward_mode.is_decode()
++            and not forward_batch.forward_mode.is_target_verify()
+             and forward_batch.contains_mm_inputs()
+         ):
+             mm_inputs = forward_batch.mm_inputs

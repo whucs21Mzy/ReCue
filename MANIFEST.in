@@ -1,0 +1,5 @@
+include README.md NOTICE CITATION.cff
+recursive-include licenses *.txt
+recursive-include recue *.pyx *.cpp *.json *.safetensors *.pt.gz
+recursive-include scripts *.py
+recursive-include patches *.patch

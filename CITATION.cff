@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use ReCue, please cite the paper."
+title: "ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Ma
+    given-names: Ziyang
+  - family-names: Zhang
+    given-names: Zihong
+  - family-names: Zhang
+    given-names: Lefei
+  - family-names: Qi
+    given-names: Baoyuan
+  - family-names: Li
+    given-names: Zuchao
+repository-code: "https://github.com/whucs21Mzy/ReCue"

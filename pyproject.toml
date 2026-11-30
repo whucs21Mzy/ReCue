@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "Cython>=3,<4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recue"
+version = "0.1.0"
+description = "Hidden-State Recycling for Vision-Language Speculative Decoding"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch==2.5.1",
+  "torchvision==0.20.1",
+  "transformers==4.57.0",
+  "triton==3.1.0",
+  "accelerate>=1.0",
+  "numpy==1.26.1",
+  "Pillow>=10",
+  "safetensors>=0.4",
+  "sentencepiece",
+  "protobuf",
+  "decord==0.6.0",
+]
+
+[project.scripts]
+recue = "recue.cli:main"
+
+[project.urls]
+Repository = "https://github.com/whucs21Mzy/ReCue"
+
+[tool.setuptools]
+license-files = ["NOTICE", "licenses/Apache-2.0.txt"]
+
+[tool.setuptools.packages.find]
+include = ["recue*"]
+
+[tool.setuptools.package-data]
+recue = ["profiles.json", "resources/*/*", "csrc/*.cpp", "*.pyx"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

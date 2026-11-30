@@ -1,0 +1,15 @@
+ReCue
+Hidden-State Recycling for Vision-Language Speculative Decoding
+
+The target-model implementations in recue/models/ are adapted from Hugging Face
+Transformers and the Qwen implementations. Their original copyright notices are
+retained. These components are distributed under the Apache License 2.0; see
+licenses/Apache-2.0.txt.
+
+The trie, cached-successor tree, and preallocated KV implementation build on
+RACER (https://github.com/hkr04/RACER). ReCue adds contextual successor rows,
+variable-length suffix retrieval, shifted retrieval, and state-based reranking.
+
+The serving worker is adapted from SGLang's irregular-tree verification runtime
+and the RACER SGLang integration (https://github.com/hkr04/sglang). SGLang is
+distributed under the Apache License 2.0.
