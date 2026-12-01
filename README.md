@@ -4,7 +4,7 @@
 
 ### Hidden-State Recycling for Vision-Language Speculative Decoding
 
-[Method](#method) · [Performance](#performance) · [Installation](#installation) · [Models](#models) · [Quickstart](#quickstart) · [SGLang](#sglang) · [Citation](#citation)
+[Paper](https://arxiv.org/abs/2611.40301) · [Method](#method) · [Performance](#performance) · [Installation](#installation) · [Models](#models) · [Quickstart](#quickstart) · [SGLang](#sglang) · [Citation](#citation)
 
 </div>
 
@@ -293,11 +293,14 @@ TRITON_INTERPRET=1 python -m unittest discover -s tests -p test_kernels.py
 ## Citation
 
 ```bibtex
-@misc{ma2026recue,
-  title  = {ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding},
-  author = {Ziyang Ma and Zihong Zhang and Lefei Zhang and Baoyuan Qi and Zuchao Li},
-  year   = {2026},
-  url    = {https://github.com/whucs21Mzy/ReCue}
+@misc{ma2026recuehiddenstaterecyclingvisionlanguage,
+  title         = {ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding},
+  author        = {Ziyang Ma and Zihong Zhang and Lefei Zhang and Baoyuan Qi and Zuchao Li},
+  year          = {2026},
+  eprint        = {2611.40301},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.40301}
 }
 ```
 

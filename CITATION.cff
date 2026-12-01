@@ -15,3 +15,20 @@ authors:
   - family-names: Li
     given-names: Zuchao
 repository-code: "https://github.com/whucs21Mzy/ReCue"
+preferred-citation:
+  type: article
+  title: "ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding"
+  authors:
+    - family-names: Ma
+      given-names: Ziyang
+    - family-names: Zhang
+      given-names: Zihong
+    - family-names: Zhang
+      given-names: Lefei
+    - family-names: Qi
+      given-names: Baoyuan
+    - family-names: Li
+      given-names: Zuchao
+  journal: "arXiv preprint arXiv:2611.40301"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.40301"
